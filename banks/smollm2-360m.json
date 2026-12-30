@@ -1,0 +1,22 @@
+{
+  "promised": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "title": "SmolLM2-360M-Instruct",
+  "reference": "genuine",
+  "allowed": ["bf16"],
+  "suspects": {
+    "int8": "Compressed to 8-bit",
+    "int4": "Compressed to 4-bit",
+    "smaller": "Swapped for a smaller model",
+    "T0.8": "Randomness turned down",
+    "T1.2": "Randomness turned up"
+  },
+  "versions": [
+    {"name": "genuine", "model": "HuggingFaceTB/SmolLM2-360M-Instruct", "revision": "a10cc1512eabd3dde888204e902eca88bddb4951"},
+    {"name": "bf16", "model": "HuggingFaceTB/SmolLM2-360M-Instruct", "revision": "a10cc1512eabd3dde888204e902eca88bddb4951", "change": "bf16"},
+    {"name": "int8", "model": "HuggingFaceTB/SmolLM2-360M-Instruct", "revision": "a10cc1512eabd3dde888204e902eca88bddb4951", "change": "int8"},
+    {"name": "int4", "model": "HuggingFaceTB/SmolLM2-360M-Instruct", "revision": "a10cc1512eabd3dde888204e902eca88bddb4951", "change": "int4"},
+    {"name": "smaller", "model": "HuggingFaceTB/SmolLM2-135M-Instruct", "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac"},
+    {"name": "T0.8", "model": "HuggingFaceTB/SmolLM2-360M-Instruct", "revision": "a10cc1512eabd3dde888204e902eca88bddb4951", "temperature": 0.8},
+    {"name": "T1.2", "model": "HuggingFaceTB/SmolLM2-360M-Instruct", "revision": "a10cc1512eabd3dde888204e902eca88bddb4951", "temperature": 1.2}
+  ]
+}

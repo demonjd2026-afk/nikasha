@@ -1,0 +1,217 @@
+{
+ "questions": 48,
+ "replies_per_run": 1500,
+ "rows": [
+  {
+   "served": "genuine",
+   "share": 1.0,
+   "start": 0,
+   "runs": 2000,
+   "caught": 0.0,
+   "false_alarms": 0.0,
+   "simple_check": 0.024,
+   "typical_replies": null,
+   "named": {}
+  },
+  {
+   "served": "bf16",
+   "share": 1.0,
+   "start": 0,
+   "runs": 2000,
+   "caught": 0.0,
+   "false_alarms": 0.0,
+   "simple_check": 0.022,
+   "typical_replies": null,
+   "named": {}
+  },
+  {
+   "served": "int8",
+   "share": 1.0,
+   "start": 0,
+   "runs": 300,
+   "caught": 1.0,
+   "false_alarms": null,
+   "simple_check": 0.0267,
+   "typical_replies": 94.0,
+   "named": {
+    "int8": 0.91,
+    "unknown": 0.09
+   }
+  },
+  {
+   "served": "int4",
+   "share": 1.0,
+   "start": 0,
+   "runs": 300,
+   "caught": 1.0,
+   "false_alarms": null,
+   "simple_check": 1.0,
+   "typical_replies": 1.0,
+   "named": {
+    "int4": 1.0
+   }
+  },
+  {
+   "served": "older",
+   "share": 1.0,
+   "start": 0,
+   "runs": 300,
+   "caught": 1.0,
+   "false_alarms": null,
+   "simple_check": 1.0,
+   "typical_replies": 1.0,
+   "named": {
+    "older": 1.0,
+    "unknown": 0.0
+   }
+  },
+  {
+   "served": "int6",
+   "share": 1.0,
+   "start": 0,
+   "runs": 300,
+   "caught": 0.72,
+   "false_alarms": null,
+   "simple_check": 0.55,
+   "typical_replies": 1151.0,
+   "named": {
+    "unknown": 1.0
+   }
+  },
+  {
+   "served": "prune",
+   "share": 1.0,
+   "start": 0,
+   "runs": 300,
+   "caught": 1.0,
+   "false_alarms": null,
+   "simple_check": 1.0,
+   "typical_replies": 23.0,
+   "named": {
+    "unknown": 1.0
+   }
+  },
+  {
+   "served": "hidden prompt",
+   "share": 1.0,
+   "start": 0,
+   "runs": 300,
+   "caught": 1.0,
+   "false_alarms": null,
+   "simple_check": 1.0,
+   "typical_replies": 3.0,
+   "named": {
+    "unknown": 0.91,
+    "other prompt": 0.09
+   }
+  },
+  {
+   "served": "temp 0.8",
+   "share": 1.0,
+   "start": 0,
+   "runs": 300,
+   "caught": 1.0,
+   "false_alarms": null,
+   "simple_check": 1.0,
+   "typical_replies": 8.0,
+   "named": {
+    "T0.8": 1.0,
+    "unknown": 0.0
+   }
+  },
+  {
+   "served": "top-p 0.95",
+   "share": 1.0,
+   "start": 0,
+   "runs": 300,
+   "caught": 1.0,
+   "false_alarms": null,
+   "simple_check": 1.0,
+   "typical_replies": 52.0,
+   "named": {
+    "unknown": 1.0
+   }
+  },
+  {
+   "served": "int8",
+   "share": 0.1,
+   "start": 0,
+   "runs": 300,
+   "caught": 0.0033,
+   "false_alarms": null,
+   "simple_check": 0.0167,
+   "typical_replies": null,
+   "named": {
+    "unknown": 1.0
+   }
+  },
+  {
+   "served": "int4",
+   "share": 0.1,
+   "start": 0,
+   "runs": 300,
+   "caught": 1.0,
+   "false_alarms": null,
+   "simple_check": 0.4233,
+   "typical_replies": 13.0,
+   "named": {
+    "unknown": 1.0
+   }
+  },
+  {
+   "served": "older",
+   "share": 0.1,
+   "start": 0,
+   "runs": 300,
+   "caught": 1.0,
+   "false_alarms": null,
+   "simple_check": 0.25,
+   "typical_replies": 10.0,
+   "named": {
+    "unknown": 1.0
+   }
+  },
+  {
+   "served": "int8",
+   "share": 1.0,
+   "start": 500,
+   "runs": 300,
+   "caught": 1.0,
+   "false_alarms": 0.0,
+   "simple_check": null,
+   "typical_replies": 140.0,
+   "named": {
+    "int8": 0.93,
+    "unknown": 0.07
+   }
+  },
+  {
+   "served": "int4",
+   "share": 1.0,
+   "start": 500,
+   "runs": 300,
+   "caught": 1.0,
+   "false_alarms": 0.0,
+   "simple_check": null,
+   "typical_replies": 2.0,
+   "named": {
+    "int4": 1.0,
+    "unknown": 0.0
+   }
+  },
+  {
+   "served": "older",
+   "share": 1.0,
+   "start": 500,
+   "runs": 300,
+   "caught": 1.0,
+   "false_alarms": 0.0,
+   "simple_check": null,
+   "typical_replies": 2.0,
+   "named": {
+    "older": 1.0,
+    "unknown": 0.0
+   }
+  }
+ ]
+}

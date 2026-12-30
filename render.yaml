@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: nikasha
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      # Render's proxy is the only way in, so its client address header can be trusted.
+      - key: FORWARDED_ALLOW_IPS
+        value: "*"

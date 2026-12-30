@@ -1,0 +1,24 @@
+{
+  "promised": "Qwen/Qwen2.5-0.5B-Instruct",
+  "title": "Qwen2.5-0.5B-Instruct",
+  "reference": "genuine",
+  "allowed": ["bf16"],
+  "suspects": {
+    "int8": "Compressed to 8-bit",
+    "int4": "Compressed to 4-bit",
+    "older": "Swapped for an older model",
+    "T0.8": "Randomness turned down",
+    "T1.2": "Randomness turned up",
+    "other prompt": "Hidden instructions added"
+  },
+  "versions": [
+    {"name": "genuine", "model": "Qwen/Qwen2.5-0.5B-Instruct", "revision": "7ae557604adf67be50417f59c2c2f167def9a775"},
+    {"name": "bf16", "model": "Qwen/Qwen2.5-0.5B-Instruct", "revision": "7ae557604adf67be50417f59c2c2f167def9a775", "change": "bf16"},
+    {"name": "int8", "model": "Qwen/Qwen2.5-0.5B-Instruct", "revision": "7ae557604adf67be50417f59c2c2f167def9a775", "change": "int8"},
+    {"name": "int4", "model": "Qwen/Qwen2.5-0.5B-Instruct", "revision": "7ae557604adf67be50417f59c2c2f167def9a775", "change": "int4"},
+    {"name": "older", "model": "Qwen/Qwen2-0.5B-Instruct", "revision": "c540970f9e29518b1d8f06ab8b24cba66ad77b6d"},
+    {"name": "T0.8", "model": "Qwen/Qwen2.5-0.5B-Instruct", "revision": "7ae557604adf67be50417f59c2c2f167def9a775", "temperature": 0.8},
+    {"name": "T1.2", "model": "Qwen/Qwen2.5-0.5B-Instruct", "revision": "7ae557604adf67be50417f59c2c2f167def9a775", "temperature": 1.2},
+    {"name": "other prompt", "model": "Qwen/Qwen2.5-0.5B-Instruct", "revision": "7ae557604adf67be50417f59c2c2f167def9a775", "system": "You are a helpful assistant. Be brief and professional."}
+  ]
+}
