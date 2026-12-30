@@ -9,9 +9,19 @@ export const scroller: { lenis: Lenis | null } = { lenis: null };
 
 export function toSection(id: string) {
   const el = document.getElementById(id);
-  if (!el) return;
-  if (scroller.lenis) scroller.lenis.scrollTo(el, { duration: 1.4 });
-  else el.scrollIntoView();
+  if (!el) return false;
+  if (scroller.lenis) {
+    scroller.lenis.resize(); // the page may have just changed height
+    scroller.lenis.scrollTo(el, { duration: 1.4 });
+  } else el.scrollIntoView();
+  return true;
+}
+
+/** Same, for a section on a page that is still opening. */
+export function toSectionSoon(id: string, tries = 40) {
+  setTimeout(() => {
+    if (!toSection(id) && tries > 0) toSectionSoon(id, tries - 1);
+  }, 100);
 }
 
 /** Switch theme with a circle of light that opens from the button. */

@@ -1,7 +1,7 @@
-import { ChartLineUpIcon, CodeIcon, FlowArrowIcon, HandPointingIcon, HouseIcon, PulseIcon, SealCheckIcon } from "@phosphor-icons/react";
+import { ChartLineUpIcon, FlowArrowIcon, HandPointingIcon, HouseIcon, PulseIcon, SealCheckIcon } from "@phosphor-icons/react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { Link, REPO } from "../App";
+import { Link } from "../App";
 import { OUT, SPRING, scroller, setTheme, toSection } from "../lib/motion";
 import { GoldLabel, Magnetic } from "./ui";
 
@@ -103,10 +103,6 @@ export function Header({ path }: { path: string }) {
             {bubble("/verify") || (path === "/verify" && !hover && <span className="nav-bubble" />)}
             <span>Check a pack</span>
           </Link>
-          <a href={REPO} onPointerEnter={() => setHover("code")}>
-            {bubble("code")}
-            <span>Code</span>
-          </a>
         </nav>
         <div className="nav-end">
           <ThemeButton />
@@ -163,10 +159,6 @@ export function Header({ path }: { path: string }) {
               <SealCheckIcon weight="duotone" aria-hidden="true" />
               Check a pack
             </Link>
-            <a href={REPO}>
-              <CodeIcon weight="duotone" aria-hidden="true" />
-              Code
-            </a>
           </motion.div>
         )}
       </AnimatePresence>

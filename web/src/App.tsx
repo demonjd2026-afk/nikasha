@@ -19,7 +19,6 @@ import { Header } from "./parts/Header";
 import { stage } from "./three/stage";
 
 const World = lazy(() => import("./three/World"));
-export const REPO = "https://github.com/demonjd2026-afk/nikasha";
 stage.light = document.documentElement.dataset.theme !== "dark";
 
 const canDraw = (() => {

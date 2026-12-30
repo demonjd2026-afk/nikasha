@@ -1,9 +1,9 @@
-import { ArrowUpIcon, FlaskIcon, GithubLogoIcon, LinkedinLogoIcon, PulseIcon, ScalesIcon, SealCheckIcon, SealQuestionIcon, TrophyIcon, WarningIcon } from "@phosphor-icons/react";
+import { ArrowUpIcon, FlaskIcon, FlowArrowIcon, LinkedinLogoIcon, PulseIcon, SealCheckIcon, SealQuestionIcon, TrophyIcon, WarningIcon } from "@phosphor-icons/react";
 import { useMotionTemplate, useMotionValue, useSpring, motion, useScroll, useMotionValueEvent } from "motion/react";
-import { type PointerEvent, useEffect, useRef, useState } from "react";
-import { Link, REPO } from "../App";
+import { type PointerEvent, type ReactNode, useEffect, useRef, useState } from "react";
+import { Link } from "../App";
 import { api } from "../lib/api";
-import { scroller, still } from "../lib/motion";
+import { scroller, still, toSection, toSectionSoon } from "../lib/motion";
 import { stage } from "../three/stage";
 import { GoldLabel, Magnetic, SectionHead } from "./ui";
 
@@ -53,38 +53,44 @@ export function Footer({ home }: { home: boolean }) {
               <SealCheckIcon weight="duotone" aria-hidden="true" />
               Check a pack
             </Link>
-            <a href={`${REPO}#results`}>
+          </nav>
+          <nav aria-label="Learn more">
+            <h3>Learn more</h3>
+            <Jump id="story" home={home}>
+              <FlowArrowIcon weight="duotone" aria-hidden="true" />
+              How it works
+            </Jump>
+            <Jump id="results" home={home}>
               <FlaskIcon weight="duotone" aria-hidden="true" />
               Test results
-            </a>
-          </nav>
-          <nav aria-label="Project">
-            <h3>Project</h3>
-            <a href={REPO}>
-              <GithubLogoIcon weight="duotone" aria-hidden="true" />
-              Code on GitHub
-            </a>
-            <a href={`${REPO}#known-limits`}>
+            </Jump>
+            <Jump id="limits" home={home}>
               <WarningIcon weight="duotone" aria-hidden="true" />
               Known limits
-            </a>
-            <a href={`${REPO}/blob/main/LICENSE`}>
-              <ScalesIcon weight="duotone" aria-hidden="true" />
-              Apache 2.0 licence
-            </a>
+            </Jump>
           </nav>
-          <nav aria-label="Maker">
-            <h3>Made by</h3>
-            <a href={LINKEDIN}>
-              <LinkedinLogoIcon weight="duotone" aria-hidden="true" />
-              Jayanth Dolai
+          <div className="people">
+            <a href={LINKEDIN} className="person">
+              <span className="medal" aria-hidden="true">
+                JD
+              </span>
+              <span>
+                <small>Made by</small>
+                <strong>Jayanth Dolai</strong>
+              </span>
+              <LinkedinLogoIcon weight="fill" aria-label="on LinkedIn" />
             </a>
-            <span>
-              <TrophyIcon weight="duotone" aria-hidden="true" />
-              India AI Fest 2027 Hackathon
-            </span>
+            <div className="person">
+              <span className="medal event" aria-hidden="true">
+                <TrophyIcon weight="duotone" />
+              </span>
+              <span>
+                <small>Built for</small>
+                <strong>India AI Fest 2027 Hackathon</strong>
+              </span>
+            </div>
             <Server />
-          </nav>
+          </div>
         </div>
         <Wordmark />
         <div className="wrap foot-end">
@@ -141,5 +147,15 @@ function Wordmark() {
         Nikasha
       </motion.span>
     </div>
+  );
+}
+
+/** Goes to a section of the landing page, opening that page first if needed. */
+function Jump({ id, home, children }: { id: string; home: boolean; children: ReactNode }) {
+  if (home) return <button onClick={() => toSection(id)}>{children}</button>;
+  return (
+    <Link to="/" onGo={() => toSectionSoon(id)}>
+      {children}
+    </Link>
   );
 }

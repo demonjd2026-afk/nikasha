@@ -99,7 +99,7 @@ export function Landing({ go, plain }: { go: boolean; plain: boolean }) {
       <Results />
       <Beams />
 
-      <section className="wrap limits">
+      <section id="limits" className="wrap limits">
         <SectionHead
           icon={HourglassMediumIcon}
           title="What it can't do yet"
