@@ -115,7 +115,7 @@ function Bar({ mesh }: { mesh: THREE.Mesh }) {
 /** Scene poses: hero, seal, compare, weigh, explain. */
 type Pose = [x: number, y: number, z: number, rx: number, ry: number, rz: number, size: number];
 const WIDE: Pose[] = [
-  [2.45, -1.62, 0.2, 0.62, -0.46, 0.1, 0.78],
+  [2.5, -1.78, 0.2, 0.62, -0.46, 0.1, 0.78],
   [2.4, -0.1, 0.3, 0.95, -0.5, 0.16, 0.7],
   [2.45, -0.05, 0.3, 1.12, -0.16, 0.05, 0.68],
   [2.4, -0.05, 0.4, 1.05, 0.22, -0.06, 0.7],
@@ -134,6 +134,7 @@ function Assay() {
   const group = useRef<THREE.Group>(null);
   const bar = useRef<THREE.Group>(null);
   const tall = useThree((s) => s.size.width < 900);
+  const shape = useThree((s) => s.size.width / s.size.height);
   const [stone, uniforms] = useMemo(() => {
     nodes.stone.updateMatrix(); // quantised models keep their true size in the node
     const u = { uGold: { value: 0 }, uFake: { value: 0 }, uUnpack: { value: nodes.stone.matrix.clone() } };
@@ -177,7 +178,9 @@ function Assay() {
     const n = (pose.current = (pose.current ?? goal).map((v, j) => mix(v, goal[j]!, k)));
     const float = still ? 0 : Math.sin(clock.current / 1.7) * 0.05;
     const rise = (1 - ease(stage.intro)) * -2.6;
-    g.position.set(n[0]!, n[1]! + float + rise + ease(stage.gone) * 6.5 - ease(stage.words) * (1 - ease(stage.hero)) * 3.4, n[2]!);
+    // Wider windows see more of the scene, so keep the stone near the right edge.
+    const spread = tall ? 1 : clamp(shape / 1.6, 0.85, 1.7);
+    g.position.set(n[0]! * spread, n[1]! + float + rise + ease(stage.gone) * 6.5 - ease(stage.words) * (1 - ease(stage.hero)) * 3.4, n[2]!);
     g.rotation.set(n[3]! + stage.y * 0.05, n[4]! + stage.x * 0.09, n[5]!);
     g.scale.setScalar(n[6]!);
     g.visible = stage.gone < 0.99;

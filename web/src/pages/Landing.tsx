@@ -9,7 +9,7 @@ import {
   PulseIcon,
 } from "@phosphor-icons/react";
 import { motion, useMotionValueEvent, useScroll, useSpring, useTransform, useVelocity } from "motion/react";
-import { useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { Link } from "../App";
 import { OUT, still, toSection } from "../lib/motion";
 import { Beams } from "../parts/Beams";
@@ -18,7 +18,7 @@ import { HeroFeed } from "../parts/HeroFeed";
 import { Results } from "../parts/Results";
 import { Stone } from "../parts/Stone";
 import { Story } from "../parts/Story";
-import { stage } from "../three/stage";
+import { restage, stage } from "../three/stage";
 import { GoldLabel, Magnetic, Rise, ScrollWords, SectionHead } from "../parts/ui";
 
 const LIMITS: [Icon, string, string][] = [
@@ -30,6 +30,7 @@ const LIMITS: [Icon, string, string][] = [
 
 export function Landing({ go, plain }: { go: boolean; plain: boolean }) {
   const hero = useRef<HTMLElement>(null);
+  useLayoutEffect(restage, []);
   const { scrollYProgress } = useScroll({ target: hero, offset: ["start start", "end start"] });
   useMotionValueEvent(scrollYProgress, "change", (v) => (stage.words = v));
   const y = useTransform(scrollYProgress, [0, 1], [0, 160]);

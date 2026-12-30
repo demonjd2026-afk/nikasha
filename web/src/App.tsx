@@ -41,6 +41,7 @@ export function Link(p: {
   const click = (e: MouseEvent) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
+    if (e.detail > 0) (e.currentTarget as HTMLElement).blur(); // no focus ring after a mouse click
     p.onGo?.();
     if (location.pathname !== p.to) history.pushState(null, "", p.to);
     dispatchEvent(new PopStateEvent("popstate"));

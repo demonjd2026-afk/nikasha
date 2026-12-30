@@ -18,3 +18,8 @@ export const ease = (t: number) => {
   const x = clamp(t);
   return x * x * (3 - 2 * x);
 };
+
+/** Back to the top of the story. Called whenever the landing page opens. */
+export function restage() {
+  Object.assign(stage, { words: 0, hero: 0, steps: 0, gone: 0, end: 0 });
+}
